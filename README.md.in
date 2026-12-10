@@ -1,0 +1,42 @@
+# nbfc-tray
+
+**nbfc-tray** is a system tray applet for controlling notebook fans on Linux.
+It is the standalone companion of nbfc-xfce4-tray:
+the same fan controls, but as a regular status icon (XEmbed) instead of an XFCE
+panel plugin, so it works in any desktop that provides a tray host.
+
+It is written in C.
+
+Clicking the tray icon pops up one slider per fan (0-100) plus an Auto toggle,
+exactly like nbfc-xfce4-tray. Fan state is read from the nbfc service over its
+unix socket (`nbfc show-variable socket_file`): moving a slider sets that fan's
+speed, toggling Auto hands the fan back to nbfc control. There is no Quit
+entry; stop the app with `pkill nbfc-tray`.
+
+Installation
+------------
+
+### Packages
+
+| Operating System      | Download                       | Command                                        |
+|-----------------------|--------------------------------|-------------------------------------------------
+| Arch Linux            | [%TAG%](%ARCHLINUX_URL%)       | `sudo pacman -U ./%ARCHLINUX_PACKAGE%`         |
+| Debian Trixie         | [%TAG%](%DEBIAN_TRIXIE_URL%)   | `sudo apt install ./%DEBIAN_TRIXIE_PACKAGE%`   |
+| Debian Bookworm       | [%TAG%](%DEBIAN_BOOKWORM_URL%) | `sudo apt install ./%DEBIAN_BOOKWORM_PACKAGE%` |
+| Ubuntu Resolute       | [%TAG%](%UBUNTU_RESOLUTE_URL%) | `sudo apt install ./%UBUNTU_RESOLUTE_PACKAGE%` |
+| Ubuntu Noble          | [%TAG%](%UBUNTU_NOBLE_URL%)    | `sudo apt install ./%UBUNTU_NOBLE_PACKAGE%`    |
+| Ubuntu Jammy          | [%TAG%](%UBUNTU_JAMMY_URL%)    | `sudo apt install ./%UBUNTU_JAMMY_PACKAGE%`    |
+| Linux Mint 22         | [%TAG%](%LINUX_MINT_22_URL%)   | `sudo apt install ./%LINUX_MINT_22_PACKAGE%`   |
+| Linux Mint 21         | [%TAG%](%LINUX_MINT_21_URL%)   | `sudo apt install ./%LINUX_MINT_21_PACKAGE%`   |
+| Fedora 45             | [%TAG%](%FEDORA_45_URL%)       | `sudo dnf install ./%FEDORA_45_PACKAGE%`       |
+| Fedora 44             | [%TAG%](%FEDORA_44_URL%)       | `sudo dnf install ./%FEDORA_44_PACKAGE%`       |
+| Fedora 43             | [%TAG%](%FEDORA_43_URL%)       | `sudo dnf install ./%FEDORA_43_PACKAGE%`       |
+| OpenSuse (Tumbleweed) | [%TAG%](%OPENSUSE_URL%)        | `sudo zypper install ./%OPENSUSE_PACKAGE%`     |
+
+Usage
+-----
+
+The nbfc service must be running; the tray queries it for the fan list on every
+click. The tray icon appears once a tray host is available: XFCE (Status Tray
+Plugin), MATE/Cinnamon (built-in), GNOME (needs an AppIndicator/KStatusNotifierItem
+extension).

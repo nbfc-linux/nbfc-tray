@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=NBFC Tray
+Comment=Generic system tray applet
+Exec=nbfc-tray
+Icon=computer
+Terminal=false
