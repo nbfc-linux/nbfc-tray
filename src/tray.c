@@ -19,7 +19,7 @@ static GdkPixbuf* NBFC_Tray_LoadPixbuf(const char* path) {
 
   GdkPixbuf* pixbuf = gdk_pixbuf_new_from_file_at_size(path, width, height, &error);
   if (! pixbuf)
-    WARN("Failed to load icon %s: %s", path, error->message);
+    WARN("Failed to load icon %s: %s", path, error ? error->message : "unknown error");
 
   if (error)
     g_error_free(error);

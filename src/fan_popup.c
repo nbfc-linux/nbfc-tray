@@ -20,16 +20,25 @@ struct FanData {
 static GtkWidget*     NBFC_Tray_Popup;
 static struct FanData NBFC_Tray_Fans[NBFC_TRAY_MAX_FANS];
 static char           NBFC_Tray_SocketPath[4096];
+static bool           NBFC_Tray_ToggleSuppressed;
 
 static void Fan_SliderChanged(GtkRange* range, gpointer user_data) {
   const int   fan = (int) (uintptr_t) user_data;
   const float val = gtk_range_get_value(range);
 
   SetFanSpeed(NBFC_Tray_SocketPath, fan, val);
+
+  // Deactivating "Auto" emits "toggled", which would re-send the same speed
+  // via Fan_ToggleChanged. Suppress: the slider change is the only request.
+  NBFC_Tray_ToggleSuppressed = true;
   gtk_toggle_button_set_active(NBFC_Tray_Fans[fan].toggle, false);
+  NBFC_Tray_ToggleSuppressed = false;
 }
 
 static void Fan_ToggleChanged(GtkToggleButton* button, gpointer user_data) {
+  if (NBFC_Tray_ToggleSuppressed)
+    return;
+
   const int   fan    = (int) (uintptr_t) user_data;
   const bool  active = gtk_toggle_button_get_active(button);
   const float speed  = active ? -1.0f :
@@ -112,12 +121,21 @@ static GtkWidget* NBFC_Tray_CreatePopup(void) {
 
   int fan_index = 0;
   for (const nx_json* fan = fans->val.children.first; fan; fan = fan->next) {
+    if (fan_index >= NBFC_TRAY_MAX_FANS) {
+      WARN("Daemon reports more than %d fans; ignoring the rest", NBFC_TRAY_MAX_FANS);
+      break;
+    }
+
     float speed = 100.0f;
     bool auto_mode = false;
 
     const nx_json* requested_speed_json = nx_json_get(fan, "RequestedSpeed");
-    if (requested_speed_json && requested_speed_json->type == NX_JSON_DOUBLE)
-      speed = requested_speed_json->val.dbl;
+    if (requested_speed_json &&
+        (requested_speed_json->type == NX_JSON_DOUBLE ||
+         requested_speed_json->type == NX_JSON_INTEGER))
+      speed = requested_speed_json->type == NX_JSON_INTEGER
+        ? requested_speed_json->val.i
+        : requested_speed_json->val.dbl;
 
     const nx_json* auto_mode_json = nx_json_get(fan, "AutoMode");
     if (auto_mode_json && auto_mode_json->type == NX_JSON_BOOL)
