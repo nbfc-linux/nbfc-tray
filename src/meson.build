@@ -1,11 +1,6 @@
 gtk = dependency('gtk+-3.0')
 
 conf = configuration_data()
-conf.set_quoted('DATA_DIR',
-  join_paths(
-    get_option('prefix'),
-    get_option('datadir'),
-    meson.project_name()))
 conf.set_quoted('VERSION', meson.project_version())
 
 configure_file(
@@ -20,11 +15,10 @@ executable(
     [
         'tray.c',
         'fan_popup.c',
-    ],
+        'sni.c',
+    ] + nbfc_tray_resources,
 
-    dependencies: [
-        gtk,
-    ],
+    dependencies: [gtk],
 
     # GtkStatusIcon is deprecated but still the portable XEmbed tray API.
     c_args: ['-Wno-deprecated-declarations'],

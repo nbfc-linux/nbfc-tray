@@ -2,8 +2,9 @@
 
 **nbfc-tray** is a system tray applet for controlling notebook fans on Linux.
 It is the standalone companion of nbfc-xfce4-tray:
-the same fan controls, but as a regular status icon (XEmbed) instead of an XFCE
-panel plugin, so it works in any desktop that provides a tray host.
+the same fan controls, but as a regular tray icon (XEmbed or
+StatusNotifierItem) instead of an XFCE panel plugin, so it works in any desktop
+that provides a tray host.
 
 It is written in C.
 
@@ -37,6 +38,8 @@ Usage
 -----
 
 The nbfc service must be running; the tray queries it for the fan list on every
-click. The tray icon appears once a tray host is available: XFCE (Status Tray
-Plugin), MATE/Cinnamon (built-in), GNOME (needs an AppIndicator/KStatusNotifierItem
-extension).
+click. The tray icon appears once a tray host is available: KDE Plasma (Status
+Notifier Item, built-in), XFCE (Status Tray Plugin), MATE/Cinnamon (built-in),
+GNOME (needs an AppIndicator/KStatusNotifierItem extension). On Wayland the
+app exports StatusNotifierItem directly over D-Bus; on X11 the classic XEmbed
+GtkStatusIcon is used unless `--indicator` is passed.
