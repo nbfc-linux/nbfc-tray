@@ -164,10 +164,18 @@ OPENSUSE_IMAGE    = "registry.opensuse.org/opensuse/tumbleweed:latest"
 ARCHLINUX_IMAGE   = "docker.io/library/archlinux:latest"
 
 builds = [
-    ProjectBuild("debian",     "debian.sh",     DEBIAN_LATEST,     "nbfc-tray", "*.deb"),
-    ProjectBuild("fedora",     "fedora.sh",     FEDORA_LATEST,     "nbfc-tray", "*.rpm"),
-    ProjectBuild("opensuse",   "opensuse.sh",   OPENSUSE_IMAGE,    "nbfc-tray", "*.rpm"),
-    ProjectBuild("arch-linux", "arch-linux.sh", ARCHLINUX_IMAGE,   "nbfc-tray", "*.pkg.tar.zst")
+    ProjectBuild("debian-trixie",   "debian.sh",     DEBIAN_TRIXIE,   "nbfc-tray", "*.deb"),
+    ProjectBuild("debian-bookworm", "debian.sh",     DEBIAN_BOOKWORM, "nbfc-tray", "*.deb"),
+    ProjectBuild("ubuntu-resolute", "debian.sh",     UBUNTU_RESOLUTE, "nbfc-tray", "*.deb"),
+    ProjectBuild("ubuntu-noble",    "debian.sh",     UBUNTU_NOBLE,    "nbfc-tray", "*.deb"),
+    ProjectBuild("ubuntu-jammy",    "debian.sh",     UBUNTU_JAMMY,    "nbfc-tray", "*.deb"),
+    ProjectBuild("linux-mint-22",   "debian.sh",     LINUX_MINT_22,   "nbfc-tray", "*.deb"),
+    ProjectBuild("linux-mint-21",   "debian.sh",     LINUX_MINT_21,   "nbfc-tray", "*.deb"),
+    ProjectBuild("fedora-45",       "fedora.sh",     FEDORA_45,       "nbfc-tray", "*.rpm"),
+    ProjectBuild("fedora-44",       "fedora.sh",     FEDORA_44,       "nbfc-tray", "*.rpm"),
+    ProjectBuild("fedora-43",       "fedora.sh",     FEDORA_43,       "nbfc-tray", "*.rpm"),
+    ProjectBuild("opensuse",        "opensuse.sh",   OPENSUSE_IMAGE,  "nbfc-tray", "*.rpm"),
+    ProjectBuild("arch-linux",      "arch-linux.sh", ARCHLINUX_IMAGE, "nbfc-tray", "*.pkg.tar.zst")
 ]
 
 selected_builds = builds
