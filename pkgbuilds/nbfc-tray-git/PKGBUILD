@@ -2,21 +2,23 @@
 
 pkgname=nbfc-tray-git
 _pkgname=nbfc-tray
-pkgver=0.1.0
+pkgver=0
 pkgrel=1
 pkgdesc="Generic System Tray Applet for NBFC-Linux"
 arch=('i686' 'x86_64')
 url="https://github.com/nbfc-linux/nbfc-tray"
 makedepends=('git' 'meson' 'gtk3')
 depends=('gtk3')
-license=('GPL-3.0-only')
+license=('GPL-3.0-or-later')
+provides=("${_pkgname}")
+conflicts=("${_pkgname}")
 source=("${_pkgname}::git+${url}.git")
 sha256sums=('SKIP')
 
 pkgver() {
 	cd "${srcdir}/${_pkgname}"
 
-  sh get_version.sh
+  ./get_version.sh
 }
 
 build() {
