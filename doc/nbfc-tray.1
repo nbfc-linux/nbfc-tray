@@ -1,0 +1,32 @@
+.nh
+.TH "NBFC-TRAY" "1" "DECEMBER 2026" "Notebook FanControl"
+.SH NAME
+.PP
+nbfc-tray \- generic system tray applet for NBFC-Linux
+.SH SYNOPSIS
+.PP
+.B nbfc-tray
+.RI [ OPTIONS ]
+.SH DESCRIPTION
+.PP
+nbfc-tray is a generic system tray applet for NBFC-Linux, the Notebook
+FanControl daemon.
+.SH OPTIONS
+.PP
+.BR \-v ", " \-\-version
+.RS
+Show version information and exit.
+.RE
+.PP
+.BR \-h ", " \-\-help
+.RS
+Show this help message and exit.
+.RE
+.PP
+.B \-\-indicator
+.RS
+Use the StatusNotifierItem/D-Bus tray protocol instead of the
+GtkStatusIcon XEmbed protocol.
+StatusNotifierItem is what Plasma's systray speaks natively; on X11 the
+classic XEmbed icon remains the default.
+.RE
