@@ -2,13 +2,15 @@
 
 set -e
 
-grep -i "arch linux" /etc/os-release || {
-  echo "Not on Arch Linux";
-  exit 1
-}
+osr=/etc/os-release; [ -r "$osr" ] || osr=/usr/lib/os-release
+[ -r "$osr" ] || { echo "Unsupported OS"; exit 1; }
+. "$osr"
+case " ${ID:-} ${ID_LIKE:-} " in
+  *arch*) ;;
+  *) echo "Not on arch"; exit 1 ;;
+esac
 
-SCRIPT_DIR="$(realpath "$(dirname "$0")")"
-
+# makepkg runs as nobody; git refuses an inaccessible cwd, so build in /tmp
 cd /tmp
 
 pacman -Sy
@@ -27,10 +29,14 @@ cd nbfc-tray/pkgbuilds/nbfc-tray-git
 
 runuser -u nobody -- makepkg -d
 
-PACKAGE=$(ls | grep pkg.tar.zst | grep -v debug)
+PKG=$(ls | grep pkg.tar.zst | grep -v debug)
 
-mkdir -p "$SCRIPT_DIR/nbfc-tray"
+OUT_DIR="/root/$(basename "$0" .sh)/packages"
 
-cp "$PACKAGE" "$SCRIPT_DIR/nbfc-tray"
+rm -rf "$OUT_DIR"
 
-pacman -U --noconfirm "$PACKAGE"
+mkdir -p "$OUT_DIR"
+
+cp "$PKG" "$OUT_DIR"
+
+pacman -U --noconfirm "$OUT_DIR/$PKG"

@@ -1,31 +1,25 @@
 #!/bin/bash
 
-DEST_DIR=/tmp/nbfc-tray.build
-
 set -e
 
 cd "$(dirname "$0")"
 
-cat /etc/fedora-release || {
-  echo "Not on fedora";
-  exit 1
-}
+osr=/etc/os-release; [ -r "$osr" ] || osr=/usr/lib/os-release
+[ -r "$osr" ] || { echo "Unsupported OS"; exit 1; }
+. "$osr"
+case " ${ID:-} ${ID_LIKE:-} " in
+  *fedora*) ;;
+  *) echo "Not on fedora"; exit 1 ;;
+esac
 
-dnf install -y \
+dnf install -y --setopt=install_weak_deps=False man-db \
   git \
   gcc \
-  ruby \
-  rpmbuild
+  rpm-build
 
 dnf install -y --setopt=install_weak_deps=False \
   meson \
   gtk3-devel
-
-export PATH="$HOME/.local/share/gem/ruby/bin/:$PATH"
-
-type fpm || {
-  gem install --user-install fpm
-}
 
 rm -rf nbfc-tray
 
@@ -35,20 +29,73 @@ cd nbfc-tray
 
 VERSION=$(./get_version.sh)
 
-meson setup build --prefix=/usr
+RPM_TOPDIR=/tmp/nbfc-tray.rpm
+
+rm -rf "$RPM_TOPDIR"
+
+mkdir -p "$RPM_TOPDIR/SOURCES" "$RPM_TOPDIR/SPECS"
+
+git archive --format=tar.gz --prefix="nbfc-tray-$VERSION/" -o "$RPM_TOPDIR/SOURCES/nbfc-tray-$VERSION.tar.gz" HEAD
+
+cat > "$RPM_TOPDIR/SPECS/nbfc-tray.spec" <<'EOF'
+Name:           nbfc-tray
+Version:        @VERSION@
+Release:        1
+%define _build_id_links none
+Summary:        Generic System Tray Applet for NBFC-Linux
+License:        GPL-3.0-or-later
+URL:            https://github.com/nbfc-linux/nbfc-tray
+Packager:       Benjamin Abendroth <braph93@gmx.de>
+Requires:       gtk3
+Source0:        nbfc-tray-@VERSION@.tar.gz
+
+%description
+Generic System Tray Applet for NBFC-Linux
+
+%prep
+%setup -q
+
+%build
+meson setup build --prefix=/usr -Db_pie=true
 meson compile -C build
-DESTDIR="$DEST_DIR" meson install -C build
 
-fpm -s dir -t rpm \
-  -n nbfc-tray \
-  -v "$VERSION" \
-  --license "GPLv3" \
-  --maintainer "Benjamin Abendroth (braph93@gmx.de)" \
-  --description "Generic system tray applet for Linux" \
-  --url "https://github.com/nbfc-linux/nbfc-tray" \
-  --rpm-autoreq \
-  --prefix / \
-  -C "$DEST_DIR" \
-  usr etc
+%install
+DESTDIR=%{buildroot} meson install -C build
+install -Dm644 %{_builddir}/nbfc-tray-%{version}/doc/nbfc-tray.1 %{buildroot}%{_mandir}/man1/nbfc-tray.1
+find %{buildroot} -path '*/share/man/*' -type f ! -name '*.gz' -exec gzip -9 -f {} +
 
-dnf install -y ./nbfc-tray-*.rpm
+
+%files
+/etc/xdg/autostart/nbfc-tray.desktop
+/usr/bin/nbfc-tray
+/usr/share/nbfc-tray/tray.png
+%{_mandir}/man1/nbfc-tray.1*
+EOF
+
+sed -i \
+  -e "s|@VERSION@|$VERSION|g" \
+  "$RPM_TOPDIR/SPECS/nbfc-tray.spec"
+
+cat >> "$RPM_TOPDIR/SPECS/nbfc-tray.spec" <<EOF
+%changelog
+* $(LC_ALL=C date '+%a %b %d %Y') Benjamin Abendroth <braph93@gmx.de> - $VERSION-1
+- Update to $VERSION
+EOF
+
+rpmbuild -bb \
+  --define "_topdir $RPM_TOPDIR" \
+  "$RPM_TOPDIR/SPECS/nbfc-tray.spec"
+
+OUT_DIR="/root/$(basename "$0" .sh)/packages"
+
+rm -rf "$OUT_DIR"
+
+mkdir -p "$OUT_DIR"
+
+PKG=$(find "$RPM_TOPDIR/RPMS" -name "nbfc-tray-${VERSION}-1.*.rpm" | grep -v debug)
+
+cp "$PKG" "$OUT_DIR"
+
+dnf install -y --setopt=tsflags= "$OUT_DIR/$(basename "$PKG")"
+
+man -w nbfc-tray >/dev/null 2>&1 || { echo "nbfc-tray.1 man page not available after install"; exit 1; }
