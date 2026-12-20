@@ -72,7 +72,9 @@ find %{buildroot} -path '*/share/man/*' -type f ! -name '*.gz' -exec gzip -9 -f 
 
 
 %files
-/etc/xdg/autostart/nbfc-tray.desktop
+# fix: rpmlint W: non-conffile-in-etc -- mark the autostart desktop file as a
+# conffile so rpm tracks it under /etc (noreplace keeps user edits on upgrade).
+%config(noreplace) /etc/xdg/autostart/nbfc-tray.desktop
 /usr/bin/nbfc-tray
 /usr/share/nbfc-tray/tray.png
 %{_mandir}/man1/nbfc-tray.1*

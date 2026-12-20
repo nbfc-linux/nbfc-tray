@@ -52,6 +52,9 @@ Summary:        Generic System Tray Applet for NBFC-Linux
 License:        GPL-3.0-or-later
 URL:            https://github.com/nbfc-linux/nbfc-tray
 Packager:       Benjamin Abendroth <braph93@gmx.de>
+# fix: runtime dependency parity with the Fedora spec -- the tray binary links
+# against GTK 3, so the package must require it.
+Requires:       gtk3
 
 Source0:        nbfc-tray-@VERSION@.tar.gz
 
@@ -72,7 +75,9 @@ find %{buildroot} -path '*/share/man/*' -type f ! -name '*.gz' -exec gzip -9 -f 
 
 
 %files
-/etc/xdg/autostart/nbfc-tray.desktop
+# fix: rpmlint W: non-conffile-in-etc -- mark the autostart desktop file as a
+# conffile so rpm tracks it under /etc (noreplace keeps user edits on upgrade).
+%config(noreplace) /etc/xdg/autostart/nbfc-tray.desktop
 /usr/bin/nbfc-tray
 /usr/share/nbfc-tray/tray.png
 %{_mandir}/man1/nbfc-tray.1*

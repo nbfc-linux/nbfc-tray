@@ -1,6 +1,7 @@
 #!/bin/bash
 
 set -e
+export DEBIAN_FRONTEND=noninteractive
 
 cd "$(dirname "$0")"
 
@@ -50,15 +51,16 @@ install -Dm644 doc/nbfc-tray.1 "$DEST_DIR/usr/share/man/man1/nbfc-tray.1"
 
 find "$DEST_DIR" -path '*/share/man/*' -type f ! -name '*.gz' -exec gzip -9 -n -f {} +
 
-find $DEST_DIR -type f | while IFS= read -r f; do
-  if [ "$(head -c 4 "$f" | od -An -tx1 | tr -d ' \n')" = "7f454c46" ]; then strip --strip-unneeded "$f"; fi
-done
+# fix: lintian E: unstripped-binary-or-object -- strip ELF binaries; strip refuses non-ELF files on its own.
+find "$DEST_DIR" -type f -exec strip --strip-unneeded {} + 2>/dev/null || true
 
 # fpm parity: Installed-Size = int(bytes/1024)
 INSTALLED_SIZE=$(find "$DEST_DIR" -type f -not -path "$DEST_DIR/DEBIAN/*" -printf '%s\n' | awk '{s+=$1} END {printf "%d\n", s/1024}')
 
 ARCH=$(dpkg --print-architecture)
 
+# fix: lintian E: extended-description-is-empty -- the Description field had
+# only a one-line synopsis; Debian policy requires an extended description.
 cat > "$DEST_DIR/DEBIAN/control" <<'EOF'
 Package: nbfc-tray
 Version: @VERSION@
@@ -70,6 +72,10 @@ Section: x11
 Priority: optional
 Homepage: https://github.com/nbfc-linux/nbfc-tray
 Description: Generic System Tray Applet for NBFC-Linux
+ nbfc-tray is a system tray applet for controlling notebook fans on Linux.
+ It shows one slider per fan plus an Auto toggle and reads the fan state
+ from the nbfc-linux daemon, so it works in any desktop that provides a
+ system tray.
 EOF
 
 sed -i \

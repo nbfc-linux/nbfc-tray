@@ -8,7 +8,10 @@ arch=('i686' 'x86_64')
 url="https://github.com/nbfc-linux/nbfc-tray"
 license=('GPL-3.0-or-later')
 makedepends=('meson' 'gtk3')
-depends=('gtk3')
+# fix: namcap E: "Dependency glib2/glibc detected and not included" -- the
+# binary links libc.so.6 and the glib/gobject/gio libraries directly, so they
+# must be declared as runtime dependencies.
+depends=('gtk3' 'glib2' 'glibc')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/nbfc-linux/nbfc-tray/archive/refs/tags/${pkgver}.tar.gz")
 sha256sums=('%SHA256%')
 
