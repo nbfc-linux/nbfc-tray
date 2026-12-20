@@ -21,11 +21,22 @@ pacman -S --noconfirm --needed \
   meson \
   gtk3
 
-rm -rf nbfc-tray
+# With an argument, build that source tree instead of cloning from GitHub.
+if [ $# -ge 1 ]; then
+  [ -d "$1" ] || { echo "Not a directory: $1"; exit 1; }
+  SRC="$1"
+  # makepkg runs as nobody and fetches the PKGBUILD's git+ source itself, so
+  # hand it the local tree via git+file:// and let nobody own it. Note that
+  # git only sees the tree's committed HEAD, not uncommitted changes.
+  chown -R nobody "$SRC"
+  sed -i "s|git+\${url}\.git|git+file://$SRC|" "$SRC/pkgbuilds/nbfc-tray-git/PKGBUILD"
+else
+  rm -rf nbfc-tray
+  runuser -u nobody -- git clone https://github.com/nbfc-linux/nbfc-tray
+  SRC=nbfc-tray
+fi
 
-runuser -u nobody -- git clone https://github.com/nbfc-linux/nbfc-tray
-
-cd nbfc-tray/pkgbuilds/nbfc-tray-git
+cd "$SRC/pkgbuilds/nbfc-tray-git"
 
 runuser -u nobody -- makepkg -d
 

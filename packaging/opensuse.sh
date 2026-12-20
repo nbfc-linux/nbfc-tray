@@ -21,11 +21,17 @@ zypper -n --gpg-auto-import-keys install --no-recommends man \
   gtk3-devel \
   rpm-build
 
-rm -rf nbfc-tray
+# With an argument, build that source tree instead of cloning from GitHub.
+if [ $# -ge 1 ]; then
+  [ -d "$1" ] || { echo "Not a directory: $1"; exit 1; }
+  SRC="$1"
+else
+  rm -rf nbfc-tray
+  git clone https://github.com/nbfc-linux/nbfc-tray
+  SRC=nbfc-tray
+fi
 
-git clone https://github.com/nbfc-linux/nbfc-tray
-
-cd nbfc-tray
+cd "$SRC"
 
 VERSION=$(./get_version.sh)
 
