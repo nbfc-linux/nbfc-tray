@@ -16,6 +16,8 @@ executable(
         'tray.c',
         'fan_popup.c',
         'sni.c',
+        'nbfc.c',
+        'nxjson.c',
     ] + nbfc_tray_resources,
 
     dependencies: [gtk],
