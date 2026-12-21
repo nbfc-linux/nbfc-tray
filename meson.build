@@ -1,7 +1,7 @@
 project(
     'nbfc-tray',
     'c',
-    version: '1.1.0',
+    version: '1.2.0',
     meson_version: '>=0.60',
     default_options: ['buildtype=release']
 )
