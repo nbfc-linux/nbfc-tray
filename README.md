@@ -21,18 +21,26 @@ Installation
 
 | Operating System      | Download                       | Command                                        |
 |-----------------------|--------------------------------|-------------------------------------------------
-| Arch Linux            | [1.1.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.1.0/arch-linux-nbfc-tray-git-1.1.0-1-x86_64.pkg.tar.zst)       | `sudo pacman -U ./arch-linux-nbfc-tray-git-1.1.0-1-x86_64.pkg.tar.zst`         |
-| Debian Trixie         | [1.1.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.1.0/debian-trixie-nbfc-tray_1.1.0_amd64.deb)   | `sudo apt install ./debian-trixie-nbfc-tray_1.1.0_amd64.deb`   |
-| Debian Bookworm       | [1.1.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.1.0/debian-bookworm-nbfc-tray_1.1.0_amd64.deb) | `sudo apt install ./debian-bookworm-nbfc-tray_1.1.0_amd64.deb` |
-| Ubuntu Resolute       | [1.1.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.1.0/ubuntu-resolute-nbfc-tray_1.1.0_amd64.deb) | `sudo apt install ./ubuntu-resolute-nbfc-tray_1.1.0_amd64.deb` |
-| Ubuntu Noble          | [1.1.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.1.0/ubuntu-noble-nbfc-tray_1.1.0_amd64.deb)    | `sudo apt install ./ubuntu-noble-nbfc-tray_1.1.0_amd64.deb`    |
-| Ubuntu Jammy          | [1.1.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.1.0/ubuntu-jammy-nbfc-tray_1.1.0_amd64.deb)    | `sudo apt install ./ubuntu-jammy-nbfc-tray_1.1.0_amd64.deb`    |
-| Linux Mint 22         | [1.1.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.1.0/linux-mint-22-nbfc-tray_1.1.0_amd64.deb)   | `sudo apt install ./linux-mint-22-nbfc-tray_1.1.0_amd64.deb`   |
-| Linux Mint 21         | [1.1.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.1.0/linux-mint-21-nbfc-tray_1.1.0_amd64.deb)   | `sudo apt install ./linux-mint-21-nbfc-tray_1.1.0_amd64.deb`   |
-| Fedora 45             | [1.1.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.1.0/fedora-45-nbfc-tray-1.1.0-1.x86_64.rpm)       | `sudo dnf install ./fedora-45-nbfc-tray-1.1.0-1.x86_64.rpm`       |
-| Fedora 44             | [1.1.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.1.0/fedora-44-nbfc-tray-1.1.0-1.x86_64.rpm)       | `sudo dnf install ./fedora-44-nbfc-tray-1.1.0-1.x86_64.rpm`       |
-| Fedora 43             | [1.1.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.1.0/fedora-43-nbfc-tray-1.1.0-1.x86_64.rpm)       | `sudo dnf install ./fedora-43-nbfc-tray-1.1.0-1.x86_64.rpm`       |
-| OpenSuse (Tumbleweed) | [1.1.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.1.0/opensuse-nbfc-tray-1.1.0-1.x86_64.rpm)        | `sudo zypper install ./opensuse-nbfc-tray-1.1.0-1.x86_64.rpm`     |
+| Arch Linux            | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/arch-linux-nbfc-tray-git-1.2.0-1-x86_64.pkg.tar.zst)       | `sudo pacman -U ./arch-linux-nbfc-tray-git-1.2.0-1-x86_64.pkg.tar.zst`         |
+| Debian Trixie         | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/debian-trixie-nbfc-tray_1.2.0_amd64.deb)   | `sudo apt install ./debian-trixie-nbfc-tray_1.2.0_amd64.deb`   |
+| Debian Bookworm       | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/debian-bookworm-nbfc-tray_1.2.0_amd64.deb) | `sudo apt install ./debian-bookworm-nbfc-tray_1.2.0_amd64.deb` |
+| Ubuntu Resolute       | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/ubuntu-resolute-nbfc-tray_1.2.0_amd64.deb) | `sudo apt install ./ubuntu-resolute-nbfc-tray_1.2.0_amd64.deb` |
+| Ubuntu Noble          | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/ubuntu-noble-nbfc-tray_1.2.0_amd64.deb)    | `sudo apt install ./ubuntu-noble-nbfc-tray_1.2.0_amd64.deb`    |
+| Ubuntu Jammy          | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/ubuntu-jammy-nbfc-tray_1.2.0_amd64.deb)    | `sudo apt install ./ubuntu-jammy-nbfc-tray_1.2.0_amd64.deb`    |
+| Linux Mint 22         | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/linux-mint-22-nbfc-tray_1.2.0_amd64.deb)   | `sudo apt install ./linux-mint-22-nbfc-tray_1.2.0_amd64.deb`   |
+| Linux Mint 21         | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/linux-mint-21-nbfc-tray_1.2.0_amd64.deb)   | `sudo apt install ./linux-mint-21-nbfc-tray_1.2.0_amd64.deb`   |
+| Fedora 45             | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/fedora-45-nbfc-tray-1.2.0-1.x86_64.rpm)       | `sudo dnf install ./fedora-45-nbfc-tray-1.2.0-1.x86_64.rpm`       |
+| Fedora 44             | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/fedora-44-nbfc-tray-1.2.0-1.x86_64.rpm)       | `sudo dnf install ./fedora-44-nbfc-tray-1.2.0-1.x86_64.rpm`       |
+| Fedora 43             | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/fedora-43-nbfc-tray-1.2.0-1.x86_64.rpm)       | `sudo dnf install ./fedora-43-nbfc-tray-1.2.0-1.x86_64.rpm`       |
+| OpenSuse (Tumbleweed) | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/opensuse-nbfc-tray-1.2.0-1.x86_64.rpm)        | `sudo zypper install ./opensuse-nbfc-tray-1.2.0-1.x86_64.rpm`     |
+| Void Linux            | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/void-nbfc-tray-1.2.0_1.x86_64.xbps)            | `sudo xbps-rindex -a ./void-nbfc-tray-1.2.0_1.x86_64.xbps && sudo xbps-install -y -R . void-nbfc-tray-1.2.0_1.x86_64.xbps` |
+| Alpine Linux          | [1.2.0](https://github.com/nbfc-linux/nbfc-tray/releases/download/1.2.0/alpine-nbfc-tray-1.2.0-r0.apk)          | `sudo apk add --allow-untrusted ./alpine-nbfc-tray-1.2.0-r0.apk` |
+
+Arch Linux users can also install the tray from the Arch User Repository:
+
+```sh
+yay -S nbfc-tray
+```
 
 Usage
 -----
