@@ -80,10 +80,11 @@ cd void-packages
 ./xbps-src -H /var/cache/xbps/hostdir pkg nbfc-tray
 
 # Move the built package where build.py picks it up. Only this project's
-# package: the shared cache hostdir may hold packages of other projects.
+# package AT THIS VERSION: the shared cache hostdir may hold packages of other
+# projects and of older releases of this project.
 mkdir -p /root/void/packages
 rm -f /root/void/packages/*.xbps
-cp -a /var/cache/xbps/hostdir/binpkgs/nbfc-tray-*.xbps /root/void/packages/
+cp -a /var/cache/xbps/hostdir/binpkgs/nbfc-tray-${VERSION}_*.xbps /root/void/packages/
 
 # Prove the package is installable: xbps-install takes package names, not file
 # paths, so index the built package as a local repository and install from it.

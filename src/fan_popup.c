@@ -62,7 +62,7 @@ static GtkWidget* Fan_CreateControls(int fan_index, float speed, bool auto_mode)
   check = gtk_check_button_new_with_label("Auto");
   gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(check), auto_mode);
 
-  gtk_box_pack_start(GTK_BOX(box), slider, TRUE, TRUE, 0);
+  gtk_box_pack_start(GTK_BOX(box), slider, FALSE, FALSE, 0);
   gtk_box_pack_start(GTK_BOX(box), check, FALSE, FALSE, 0);
 
   g_signal_connect(slider, "value-changed", G_CALLBACK(Fan_SliderChanged), user_data);
@@ -109,7 +109,7 @@ static GtkWidget* NBFC_Tray_CreatePopup(void) {
             (float) info.fans[i].requested_speed,
             info.fans[i].auto_mode
         ),
-        TRUE, TRUE, 0
+        FALSE, FALSE, 0
     );
 
     ++fan_index;
