@@ -109,10 +109,16 @@ static GVariant* NBFC_Tray_SniIconPixmap(void) {
 static void NBFC_Tray_SniMethodCall(GDBusConnection* connection, const gchar* sender,
                                      const gchar* path, const gchar* interface,
                                      const gchar* method, GVariant* params,
-                                     GDBusMethodInvocation* invocation, gpointer _data) {
+                                    GDBusMethodInvocation* invocation, gpointer _data) {
   if (!strcmp(method, "Activate") || !strcmp(method, "SecondaryActivate") ||
-      !strcmp(method, "ContextMenu"))
-    NBFC_Tray_TogglePopup(NULL);
+      !strcmp(method, "ContextMenu")) {
+    // The spec delivers the click position in screen coordinates as a hint
+    // where to show windows; use it to anchor the popup near the tray icon.
+    gint x = 0, y = 0;
+    if (params && g_variant_is_of_type(params, G_VARIANT_TYPE("(ii)")))
+      g_variant_get(params, "(ii)", &x, &y);
+    NBFC_Tray_TogglePopupAt(x, y);
+  }
   g_dbus_method_invocation_return_value(invocation, NULL);
 }
 
@@ -199,8 +205,10 @@ gboolean NBFC_Tray_SniSetup(void) {
     NBFC_Tray_SniGetProperty,
     NULL,
   };
-  if (g_dbus_connection_register_object(NBFC_Tray_SniConnection, SNI_ITEM_PATH,
-                                         node->interfaces[0], &vtable, NULL, NULL, &error) == 0) {
+  guint id = g_dbus_connection_register_object(NBFC_Tray_SniConnection, SNI_ITEM_PATH,
+                                               node->interfaces[0], &vtable, NULL, NULL, &error);
+  g_dbus_node_info_unref(node);
+  if (id == 0) {
     WARN("Failed to register %s: %s", SNI_ITEM_PATH, error ? error->message : "unknown");
     if (error)
       g_error_free(error);

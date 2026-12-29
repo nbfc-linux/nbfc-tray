@@ -61,12 +61,14 @@ int main(int argc, char* argv[]) {
     tray_ready = NBFC_Tray_SniSetup();
 
   if (!tray_ready) {
-    NBFC_Tray_StatusIcon = gtk_status_icon_new_from_pixbuf(NBFC_Tray_LoadTrayIcon(64, 64));
+    GdkPixbuf* pixbuf = NBFC_Tray_LoadTrayIcon(64, 64);
+    NBFC_Tray_StatusIcon = gtk_status_icon_new_from_pixbuf(pixbuf);
+    if (pixbuf)
+      g_object_unref(pixbuf);
     if (!NBFC_Tray_StatusIcon) {
       WARN("Failed to create status icon");
       return 1;
     }
-    gtk_status_icon_set_tooltip_text(NBFC_Tray_StatusIcon, "nbfc-tray");
     gtk_status_icon_set_title(NBFC_Tray_StatusIcon, "nbfc-tray");
     g_signal_connect(NBFC_Tray_StatusIcon, "activate", G_CALLBACK(NBFC_Tray_StatusIconActivate), NULL);
     g_signal_connect(NBFC_Tray_StatusIcon, "popup-menu", G_CALLBACK(NBFC_Tray_StatusIconPopup), NULL);
